@@ -9,6 +9,14 @@ on:
     branches: [main, master]
   workflow_dispatch:
 
+# dorny/test-reporter creates a check run to surface the results, which needs
+# `checks: write`. The default GITHUB_TOKEN is read-only on many orgs, so grant
+# it explicitly here.
+permissions:
+  contents: read
+  checks: write
+  pull-requests: write
+
 jobs:
   test:
     name: API + E2E against live SUT
@@ -50,8 +58,12 @@ jobs:
           if-no-files-found: warn
           retention-days: 30
 
+      # Non-fatal: if the org has token elevation disabled, this step is allowed
+      # to fail without reddening the build — the uploaded artifact above is the
+      # authoritative test-results deliverable.
       - name: Publish JUnit results summary
         if: always()
+        continue-on-error: true
         uses: dorny/test-reporter@v1
         with:
           name: Test results
