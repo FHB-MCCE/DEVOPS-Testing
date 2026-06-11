@@ -1,0 +1,13 @@
+node_modules/
+sut/
+reports/
+playwright-report/
+test-results/
+*.log
+library.db
+.DS_Store
+
+# generated intermediate (the committed deliverable is docs/Test-Strategy.pdf)
+docs/build/Test-Strategy.html
+sut-server.log
+__pycache__/

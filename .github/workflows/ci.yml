@@ -1,0 +1,60 @@
+name: Group 8 — Tests (Search, Filtering & Reports)
+
+# The pipeline is a core deliverable: it runs the full test suite on every push
+# to main and on pull requests, and fails if any test fails.
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+  workflow_dispatch:
+
+jobs:
+  test:
+    name: API + E2E against live SUT
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout test repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install test-suite dependencies
+        run: npm ci
+
+      - name: Clone & install the System Under Test
+        run: npm run sut:clone
+
+      - name: Install Playwright browser (Chromium)
+        run: npx playwright install --with-deps chromium
+
+      # start-server-and-test seeds the DB, starts the SUT in the background,
+      # waits for http://localhost:3000 to respond, runs the full suite
+      # (Jest API/integration + Playwright UI/E2E), then tears the server down.
+      - name: Seed, start SUT & run full test suite
+        run: npm run test:ci
+
+      - name: Publish test reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: |
+            reports/junit/*.xml
+            reports/playwright-html/**
+          if-no-files-found: warn
+          retention-days: 30
+
+      - name: Publish JUnit results summary
+        if: always()
+        uses: dorny/test-reporter@v1
+        with:
+          name: Test results
+          path: reports/junit/*.xml
+          reporter: jest-junit
+          fail-on-error: false
