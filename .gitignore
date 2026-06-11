@@ -7,7 +7,10 @@ test-results/
 library.db
 .DS_Store
 
-# generated intermediate (the committed deliverable is docs/Test-Strategy.pdf)
-docs/build/Test-Strategy.html
 sut-server.log
 __pycache__/
+
+# Strategy document & assignment brief are submitted via the course platform,
+# not kept in this repository.
+docs/
+2026-MCCE-DevOps-Testing-Group-Assignment.pdf

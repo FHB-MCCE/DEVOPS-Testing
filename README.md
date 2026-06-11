@@ -12,8 +12,9 @@ read-only query and aggregation endpoints plus their Search and Reports UI.
 | **CI/CD** | GitHub Actions — `.github/workflows/ci.yml` |
 | **Reports** | JUnit XML (`reports/junit/`) + Playwright HTML (`reports/playwright-html/`) |
 
-The full testing approach, test plan and architecture are documented in
-[`docs/Test-Strategy.md`](docs/Test-Strategy.md).
+The full testing approach, test plan and architecture are documented in the
+**Test Strategy** document, which is submitted separately to the course platform
+(per the assignment's submission requirements).
 
 ---
 
@@ -117,14 +118,17 @@ npm run test:e2e -- --headed                             # watch it run in a bro
 ├─ scripts/setup-sut.mjs   # clones & installs the SUT into ./sut
 ├─ .github/workflows/ci.yml
 ├─ jest.config.js
-├─ playwright.config.js
-└─ docs/Test-Strategy.md   # the full strategy document
+└─ playwright.config.js
 ```
+
+> The **Test Strategy** document (with the test plan and architecture/pipeline
+> diagram) is submitted separately to the course platform and is not kept in
+> this repository.
 
 ## Test ID convention
 
 - `TC-G8-0xx` — API / integration test cases (Jest).
 - `E2E-G8-0x` — UI / end-to-end test cases (Playwright).
 
-Each id maps to a row in the test plan in
-[`docs/Test-Strategy.md`](docs/Test-Strategy.md).
+Each id maps to a row in the test plan in the separately-submitted Test Strategy
+document.
